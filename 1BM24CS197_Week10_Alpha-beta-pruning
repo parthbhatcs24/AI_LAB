@@ -1,0 +1,64 @@
+
+# Alpha-Beta Search Algorithm
+
+def max_value(state, alpha, beta):
+    # If terminal node, return its utility
+    if isinstance(state, int):
+        return state
+
+    v = float('-inf')
+
+    for child in state:
+        v = max(v, min_value(child, alpha, beta))
+
+        # Beta pruning
+        if v >= beta:
+            return v
+
+        alpha = max(alpha, v)
+
+    return v
+
+
+def min_value(state, alpha, beta):
+    # If terminal node, return its utility
+    if isinstance(state, int):
+        return state
+
+    v = float('inf')
+
+    for child in state:
+        v = min(v, max_value(child, alpha, beta))
+
+        # Alpha pruning
+        if v <= alpha:
+            return v
+
+        beta = min(beta, v)
+
+    return v
+
+
+def alpha_beta_search(state):
+    best_value = max_value(
+        state,
+        float('-inf'),
+        float('inf')
+    )
+
+    return best_value
+
+
+# Sample Game Tree
+# Root is MAX, next level is MIN
+
+tree = [
+    [3, 5],
+    [2, 9],
+    [0, 1]
+]
+
+# Execute Alpha-Beta Search
+result = alpha_beta_search(tree)
+
+print("Optimal Value:", result)
